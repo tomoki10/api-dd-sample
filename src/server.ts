@@ -1,7 +1,18 @@
 import express from 'express';
+import { z } from 'zod';
 
 const app = express();
 app.use(express.json());
+
+const createUserSchema = z.object({
+  name: z.string().min(1),
+  email: z.string().email(),
+});
+
+const updateUserSchema = z.object({
+  name: z.string().min(1).optional(),
+  email: z.string().email().optional(),
+});
 
 let users: Record<number, { id: number; name: string; email: string }> = {
   1: { id: 1, name: 'Alice', email: 'alice@example.com' },
@@ -36,13 +47,13 @@ app.get('/users/:id', (req, res) => {
 
 // POST /users — 新しいユーザーを作成する
 app.post('/users', (req, res) => {
-  const { name, email } = req.body;
-  if (!name || !email) {
-    res.status(400).json({ error: 'name and email are required' });
+  const result = createUserSchema.safeParse(req.body);
+  if (!result.success) {
+    res.status(400).json({ error: result.error.issues[0].message });
     return;
   }
   const id = nextId++;
-  const user = { id, name, email };
+  const user = { id, ...result.data };
   users[id] = user;
   res.status(201).json(user);
 });
@@ -55,12 +66,12 @@ app.put('/users/:id', (req, res) => {
     res.status(404).json({ error: 'User not found' });
     return;
   }
-  const { name, email } = req.body;
-  const updated = {
-    ...existing,
-    ...(name !== undefined && { name }),
-    ...(email !== undefined && { email }),
-  };
+  const result = updateUserSchema.safeParse(req.body);
+  if (!result.success) {
+    res.status(400).json({ error: result.error.issues[0].message });
+    return;
+  }
+  const updated = { ...existing, ...result.data };
   users[id] = updated;
   res.json(updated);
 });
