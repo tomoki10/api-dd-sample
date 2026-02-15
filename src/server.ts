@@ -6,12 +6,12 @@ app.use(express.json());
 
 const createUserSchema = z.object({
   name: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
 });
 
 const updateUserSchema = z.object({
   name: z.string().min(1).optional(),
-  email: z.string().email().optional(),
+  email: z.email().optional(),
 });
 
 let users: Record<number, { id: number; name: string; email: string }> = {
