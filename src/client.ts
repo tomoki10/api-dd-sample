@@ -33,13 +33,10 @@ export async function getUser(baseUrl: string, id: number): Promise<User> {
 }
 
 /** POST /users — 新しいユーザーを作成する */
-export async function createUser(
-  baseUrl: string,
-  input: CreateUserInput,
-): Promise<User> {
+export async function createUser(baseUrl: string, input: CreateUserInput): Promise<User> {
   const response = await fetch(`${baseUrl}/users`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   });
   if (!response.ok) {
@@ -49,14 +46,10 @@ export async function createUser(
 }
 
 /** PUT /users/:id — 特定のユーザーの情報を更新する */
-export async function updateUser(
-  baseUrl: string,
-  id: number,
-  input: UpdateUserInput,
-): Promise<User> {
+export async function updateUser(baseUrl: string, id: number, input: UpdateUserInput): Promise<User> {
   const response = await fetch(`${baseUrl}/users/${id}`, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(input),
   });
   if (!response.ok) {
@@ -66,12 +59,9 @@ export async function updateUser(
 }
 
 /** DELETE /users/:id — 特定のユーザーを削除する */
-export async function deleteUser(
-  baseUrl: string,
-  id: number,
-): Promise<void> {
+export async function deleteUser(baseUrl: string, id: number): Promise<void> {
   const response = await fetch(`${baseUrl}/users/${id}`, {
-    method: "DELETE",
+    method: 'DELETE',
   });
   if (!response.ok) {
     throw new Error(`Failed to delete user: ${response.status}`);

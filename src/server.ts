@@ -1,18 +1,18 @@
-import express from "express";
+import express from 'express';
 
 const app = express();
 app.use(express.json());
 
 let users: Record<number, { id: number; name: string; email: string }> = {
-  1: { id: 1, name: "Alice", email: "alice@example.com" },
+  1: { id: 1, name: 'Alice', email: 'alice@example.com' },
 };
 let nextId = 2;
 
 /** テスト用: ユーザーデータを初期状態にリセットする */
 export function resetUsers(
   data: Record<number, { id: number; name: string; email: string }> = {
-    1: { id: 1, name: "Alice", email: "alice@example.com" },
-  },
+    1: { id: 1, name: 'Alice', email: 'alice@example.com' },
+  }
 ): void {
   users = data;
   const ids = Object.keys(data).map(Number);
@@ -20,25 +20,25 @@ export function resetUsers(
 }
 
 // GET /users — ユーザー一覧を取得する
-app.get("/users", (_req, res) => {
+app.get('/users', (_req, res) => {
   res.json(Object.values(users));
 });
 
 // GET /users/:id — 特定のユーザーを取得する
-app.get("/users/:id", (req, res) => {
+app.get('/users/:id', (req, res) => {
   const user = users[Number(req.params.id)];
   if (!user) {
-    res.status(404).json({ error: "User not found" });
+    res.status(404).json({ error: 'User not found' });
     return;
   }
   res.json(user);
 });
 
 // POST /users — 新しいユーザーを作成する
-app.post("/users", (req, res) => {
+app.post('/users', (req, res) => {
   const { name, email } = req.body;
   if (!name || !email) {
-    res.status(400).json({ error: "name and email are required" });
+    res.status(400).json({ error: 'name and email are required' });
     return;
   }
   const id = nextId++;
@@ -48,11 +48,11 @@ app.post("/users", (req, res) => {
 });
 
 // PUT /users/:id — 特定のユーザーの情報を更新する
-app.put("/users/:id", (req, res) => {
+app.put('/users/:id', (req, res) => {
   const id = Number(req.params.id);
   const existing = users[id];
   if (!existing) {
-    res.status(404).json({ error: "User not found" });
+    res.status(404).json({ error: 'User not found' });
     return;
   }
   const { name, email } = req.body;
@@ -66,10 +66,10 @@ app.put("/users/:id", (req, res) => {
 });
 
 // DELETE /users/:id — 特定のユーザーを削除する
-app.delete("/users/:id", (req, res) => {
+app.delete('/users/:id', (req, res) => {
   const id = Number(req.params.id);
   if (!users[id]) {
-    res.status(404).json({ error: "User not found" });
+    res.status(404).json({ error: 'User not found' });
     return;
   }
   delete users[id];
