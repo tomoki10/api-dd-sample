@@ -13,6 +13,13 @@ const provider = new PactV3({
 describe('User API - Consumer', () => {
   // 1. ユーザー一覧取得（GET /users → 200）
   it('should get all users', async () => {
+    /**
+     * テスト構造の詳細
+     * .given("状態")          → プロバイダの初期状態を指定
+     * .uponReceiving("説明")  → テストケース名
+     * .withRequest({...})     → リクエスト定義
+     * .willRespondWith({...}) → 期待するレスポンス
+     */
     provider
       .given('users exist')
       .uponReceiving('a request for all users')
