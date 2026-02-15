@@ -2,6 +2,26 @@
 
 OpenAPI仕様とPactによるコンシューマ駆動契約テストを組み合わせた、API駆動開発のデモプロジェクトです。
 
+```bash
+┌──────────────────────┐                        ┌──────────────────────┐
+│  Consumer            │   HTTP Request (JSON)  │  Provider            │
+│  (client.ts)         │ ────────────────────>   │  (server.ts)         │
+│                      │                        │                      │
+│  getUsers()          │   HTTP Response (JSON)  │  GET    /users       │
+│  getUser()           │ <────────────────────   │  GET    /users/:id   │
+│  createUser()        │                        │  POST   /users       │
+│  updateUser()        │                        │  PUT    /users/:id   │
+│  deleteUser()        │                        │  DELETE /users/:id   │
+└──────────────────────┘                        └──────────────────────┘
+         │                                               │
+         │  consumer.test.ts                             │  provider.test.ts
+         v                                               v
+┌──────────────────────┐                        ┌──────────────────────┐
+│  Pact Mock Server    │ ──── 契約ファイル ────> │  Pact Verifier       │
+│  契約を生成           │    (pacts/*.json)      │  契約を検証           │
+└──────────────────────┘                        └──────────────────────┘
+```
+
 ## セットアップ
 
 ```bash
