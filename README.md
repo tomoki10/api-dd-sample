@@ -32,7 +32,6 @@ pacts/
   UserClient-UserService.json   … 自動生成される契約ファイル
 demo/
   demo-curl.sh                  … curl デモスクリプト
-  break-add-field.patch         … 契約違反デモ用パッチ
 ```
 
 ### コンシューマ駆動契約テストの流れ
